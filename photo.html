@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Photo Booth</title>
+        <style>
+            body{
+                background: linear-gradient(135deg,#ebc7c7,#e8dcbe);
+                font-size: larger;
+                text-align: center;
+                font-family: 'quicksand';
+            }
+            html,body{
+              height: 100vh;
+              margin: 0;
+            }
+            h1{
+                text-shadow:0 8px 16px rgba(0,0,0,0.3);
+                text-decoration-color: black;
+                margin-top: 20px;
+            }
+            p{
+                text-shadow: 0 8px 16px rgba(0,0,0,0.3);
+                text-decoration-color: black;
+                margin-top: 20px;
+            }
+            img{
+                margin-top: 20px;
+                margin-bottom: 20px;
+                width: 250px;
+            }
+            .layout{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 60px;
+                height: 100%;
+                overflow: hidden;
+            }
+            .side{
+                display: flex;
+                flex-direction: column;
+                height: 10%;
+                justify-content: space-between;
+                opacity: 0.9;
+            }
+            .side-img{
+                width:320px;
+                border-radius: 10px;
+                opacity: 0.9;
+
+            }
+            .right{
+                justify-content: center;
+                opacity: 0.9;
+            }
+            .side-img:hover{
+                transform: scale(1.05);
+                transition: 0.3s;
+            }
+            button{
+                margin-top: 30px;
+                margin-bottom: 30px;
+                color: rgb(116, 191, 218);
+            }
+            .capture{
+                padding: 12px 30px;
+                cursor: pointer;
+                border: none;
+                border-radius: 8px;
+                background: #111;
+                color: #fff;
+                text-decoration: double;
+                font-size: large;
+                font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode';
+                transition: 0.3s;
+            }
+            .capture:hover{
+                transform: translateY(-4px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.3)
+            }
+            .capture:active{
+                transform: translateY(0);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            }
+            .container{
+                background-color: rgb(218, 228, 236);
+                width: 300px;
+                margin: 50px auto;
+                padding: 20px;
+                border-radius: 14px;
+                box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="layout">
+            <div class="side left">
+            <img src="index2.png" class="side-img">
+            </div>
+            <div class="container">
+            <h1>📸Capture here!!</h1>
+            <img src="polaroid_cam-removebg-preview.png" alt="cam image">
+            <p>✨click here to capture your pictures.✨</p>
+            <button class="capture" onclick="gotocamera()"> capture </button>
+            </div>
+        <div class="side right">
+        <img src="photos.png" class="side-img">
+        </div>
+        </div>
+        <script>
+            function gotocamera(){
+                window.location.href="camera.html";
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>camera page</title> 
+        <style>
+            html,body{
+                height: 100vh;
+                margin: 0;
+                background: linear-gradient(135deg,#ebc7c7,#e8dcbe);
+                font-size: large;
+                font-family: 'quicksand';
+            }
+            .layout{
+                display: flex;
+                gap: 40px;
+                padding: 40px;
+                height: 100%;
+                box-sizing: border-box;
+            }
+            .camera-part{
+                flex: 2;
+                background-color: rgb(171, 187, 201);
+                border-radius: 14px;
+                padding: 24px;
+                max-height: 100%;
+                box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+                text-align: center;
+                font-size: large;
+                font-family: 'quicksand';
+            }
+            .camera-part h1{
+               margin-bottom: 20px;
+               text-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            }
+            .camera{
+                width: 100%;
+                height: 350px;
+                background-color: #111;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #aaa;
+                font-size: 18px;
+                margin-bottom: 25px;
+                position: relative;
+            }
+            .camera-part{
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            .controls{
+                margin-top: auto;
+            }
+            .camera video{
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                border-radius: 12px;
+            }
+            .camera video{
+                transform: scaleX(-1);
+            }
+            .filters{
+                margin-top: 20px;
+                display: flex;
+                gap: 10px;
+                justify-content: center;
+                white-space: nowrap;
+                padding: 10px 0;
+            }
+            .filters button{
+                padding: 8px 14px;
+                border-radius: 6px;
+                border: none;
+                background: rgba(0,0,0,0.2);
+                cursor: pointer;
+                font-size: 14px;
+                max-width: 100%;
+            }
+            .filters button:hover{
+                background: rgba(0,0,0,0.3);
+            }
+            .filters button:active{
+                background: #111;
+                color: white;
+            }
+            .capture{
+                padding: 14px 40px;
+                border: none;
+                border-radius: 8px;
+                background: #565454;
+                font-size: larger;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            .capture:hover{
+                transform: translateY(-4px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            }
+            .reference-part{
+                flex: 1;
+                background-color: rgba(255,255,255,0.6);
+                border-radius: 14px;
+                padding: 20px;
+                box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+                overflow: hidden;
+            }
+            .reference-part h2{
+                text-align: center;
+                margin-bottom: 20px;
+            }
+           .reference-grid{
+            margin-top: 20px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+           }
+           .reference-grid img{
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            border-radius: 12px;
+            object-fit: contain;
+           }
+           #countdown {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            color:rgb(33, 33, 33);
+            font-weight: bold;
+            pointer-events: none;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        </style>    
+    </head>
+    <body>
+        <div class="layout">
+            <div class="camera-part">
+                <h1>📸 camera </h1>
+                <div class="camera">
+                    <video id="video" autoplay playsinline></video>
+                   <canvas id="stripCanvas" width="320" height="680" style="display:none;"></canvas>
+                    <p id="countdown" style="font-size: 32px; font-weight: bold;"></p>
+                </div>
+                <div class="controls">
+                <button class="capture" onclick="startbooth()">start</button>
+                <div class="filters">
+                    <button onclick="setFilter('none')">Normal</button>
+                    <button onclick="setFilter('grayscale(100%)')">B&W</button>
+                    <button onclick="setFilter('sepia(100%)')">Sepia</button>
+                    <button onclick="setFilter('sepia(40%) contrast(0.9) saturate(0.85) brightness(1.05)')">Vintage</button>
+                    <button onclick="setFilter('contrast(1.2)')">contrast</button>
+                </div>
+                </div>
+            </div>
+            <div class="reference-part">
+                <h2>try these ✨</h2>
+                <div class="reference-grid">
+                <img src="ref1.png" alt="reference">
+                </div>
+            </div>
+        </div>
+       <script>
+          const video = document.getElementById("video");
+          const countdownEl = document.getElementById("countdown");
+          const stripCanvas = document.getElementById("stripCanvas");
+          const stripCtx = stripCanvas.getContext("2d");
+
+          let photosTaken = 0;
+
+          let currentFilter = "none";
+
+          function setFilter(filter) {
+          currentFilter = filter;
+          video.style.filter = filter;
+          document.querySelectorAll(".filters button").forEach(btn =>
+  btn.classList.remove("active")
+);
+          event.target.classList.add("active");
+        }
+
+          navigator.mediaDevices.getUserMedia({ video: true })
+          .then(stream => {
+               video.srcObject = stream;
+            })
+          .catch(err => {
+               alert("Camera access denied");
+               console.error(err);
+            });
+             function startbooth() {
+             photosTaken = 0;
+             stripCtx.clearRect(0, 0, stripCanvas.width, stripCanvas.height);
+
+             stripCtx.fillStyle = "white";
+             stripCtx.fillRect(0, 0, stripCanvas.width, stripCanvas.height);
+
+            takePhotoWithCountdown();
+        }
+
+          function takePhotoWithCountdown() {
+            let count = 3;
+            countdownEl.textContent = count;
+
+            const timer = setInterval(() => {
+            count--;
+            countdownEl.textContent = count;
+
+            if (count === 0) {
+               clearInterval(timer);
+               countdownEl.textContent = "";
+               capturePhoto();
+            }
+            }, 1000);
+        }
+
+       function capturePhoto() {
+            const photoWidth = 260;
+            const photoHeight = 180;
+            const x = 30;
+            const y = photosTaken * (photoHeight + 30) + 30;
+
+           stripCtx.save();
+           stripCtx.filter = currentFilter;
+           stripCtx.scale(-1, 1);
+
+           stripCtx.drawImage(
+           video,
+           -x - photoWidth,
+           y,
+           photoWidth,
+           photoHeight
+        );
+
+        stripCtx.restore();
+        stripCtx.filter = "none";
+
+         photosTaken++;
+
+        if (photosTaken < 3) {
+    setTimeout(takePhotoWithCountdown, 1000);
+  } else {
+    finishBooth();
+  }
+}
+
+
+
+function finishBooth() {
+  const imageData = stripCanvas.toDataURL("image/png");
+  localStorage.setItem("photoStrip", imageData);
+  window.location.href = "preview.html";
+}
+</script>
+    </body>
+</html>

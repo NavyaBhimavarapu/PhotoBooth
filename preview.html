@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>preview page</title>
+        <style>
+            html,body{
+                height: 100vh;
+                margin: 0;
+                background: linear-gradient( 180deg, #e19d9d, #c6b28f);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'quicksand';
+            }
+            .preview {
+                background: #f8f1e8;
+                padding: 30px;
+                border-radius: 16px;
+                box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+                text-align: center;
+                overflow: hidden;
+            }
+            .preview img {
+                 width: 260px;
+                 max-width: 90vh;
+                 max-height: 70vh;
+                 object-fit: contain;
+                 border-radius: 12px;
+                 margin: 0;
+                 box-sizing: border-box;
+                 background: white;
+                 overflow: auto;
+            }
+            .preview img {
+                 background: white;
+                 padding: 16px;
+                 border-radius: 10px;
+            }
+            button {
+                 margin: 10px;
+                 padding: 12px 30px;
+                 border: none;
+                 border-radius: 8px;
+                 background: #222;
+                 color: white;
+                 font-size: 16px;
+                 cursor: pointer;
+                 transition: 0.3s;
+            }
+
+           button:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            }
+            h1{
+                font-size: larger;
+                font-family: 'quicksand';
+            }
+            p{
+                font-size: large;
+                font-family: 'quicksand';
+            }
+        #downloadBtn, #retakeBtn {
+            margin: 10px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #111;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #downloadBtn:hover, #retakeBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        </style>
+    </head>
+    <body>
+        <div class="preview">
+        <h1>Here's your picture!!</h1>
+        <img id="previewImage" alt="image strip">
+        <br>
+        <button  onclick="downloadImage()">Download</button>
+        <button onclick="retakeImage()">Retake</button>
+        </div>
+       <script>
+          const img = document.getElementById("previewImage");
+          const imageData = localStorage.getItem("photoStrip");
+
+          if (!imageData) {
+             alert("No photo found");
+             window.location.href = "camera.html";
+             } else {
+             img.src = imageData;
+            }
+
+function downloadImage() {
+  const link = document.createElement("a");
+  link.href = imageData;
+  link.download = "photobooth.png";
+  link.click();
+}
+
+function retakeImage() {
+  localStorage.removeItem("photoStrip");
+  window.location.href = "camera.html";
+}
+</script>
+
+    </body>
+</html>
